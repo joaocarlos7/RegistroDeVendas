@@ -9,6 +9,7 @@ public class  Menu {
 
 
     public void execute() {
+        repository.loadFromJson();
         int option;
 
         do {
@@ -31,6 +32,7 @@ public class  Menu {
                     deleteEntry();
                     break;
                 case 5:
+                    repository.saveToJson();
                     System.out.println("Saindo..");
                     break;
                 default:
@@ -52,9 +54,7 @@ public class  Menu {
 
     public void registerSale(){
         TypeEntry type = TypeEntry.SELL;
-        Repository repository = new Repository();
 
-        Scanner sc = new Scanner(System.in);
 
         System.out.println("Digite o número do pedido: ");
         int numberID = sc.nextInt();
@@ -72,6 +72,7 @@ public class  Menu {
     }
 
     public void consultSales(){
+
         System.out.println("Data inicial (AAAA-MM-DD)");
         LocalDate startDate = LocalDate.parse(sc.nextLine());
 
@@ -84,9 +85,13 @@ public class  Menu {
             System.out.println("Nenhum registro encontrado!");
             return;
         }
+
+        double total = 0;
+
         for (Entry entry : result){
-            System.out.println("Valor: " + entry.getOrderNumber());
+            total += entry.getSaleValue();
         }
+        System.out.println("Total de vendas no período: " + total);
     }
 
     public void deleteEntry(){
@@ -97,13 +102,15 @@ public class  Menu {
         boolean deleted = repository.deleteByOrderNumber(orderNumber);
 
         if (deleted){
-            System.out.println("Pedido: " + orderNumber + "apagado");
+            System.out.println("Pedido: " + orderNumber + " apagado");
         } else {
             System.out.println("Pedido não encontado.");
         }
     }
 
     public void registerReturn(){
+
+        TypeEntry type = TypeEntry.RETURN;
 
     }
 
