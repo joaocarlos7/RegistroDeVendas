@@ -2,45 +2,17 @@ import java.time.LocalDate;
 
 public class Entry {
 
-    private static int id;
-    private LocalDate data;
-    private static double amount;
     private TypeEntry type;
     private int orderNumber;
     private double saleValue;
+    private LocalDate date;
 
     public Entry(double saleValue, TypeEntry type, int orderNumber) {
-        this.data = LocalDate.now();
         this.saleValue = saleValue;
         this.type = type;
         this.orderNumber = orderNumber;
-        setId(getId() + 1);
-        setAmount(getAmount() + saleValue);
 
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public LocalDate getData() {
-        return data;
-    }
-
-    public void setData(LocalDate data) {
-        this.data = data;
-    }
-
-    public double getAmount() {
-        return amount;
-    }
-
-    public void setAmount(double amount) {
-        this.amount = amount;
+        date = LocalDate.now();
     }
 
     public TypeEntry getType() {
@@ -60,6 +32,16 @@ public class Entry {
     public double getSaleValue() {
         return saleValue;
     }
+
+    public LocalDate getDate() {
+        return date;
+    }
+
+    public void setDate(LocalDate date) {
+        this.date = date;
+    }
+
+
 }
 
 

@@ -3,11 +3,16 @@ import java.util.ArrayList;
 
 public class Repository {
 
+    private static int id = 0;
+
+
     ArrayList<Entry> entries = new ArrayList<>();
+
 
     public void addEntry(double saleValue, TypeEntry type, int orderNumber) {
         Entry entry = new Entry(saleValue, type, orderNumber);
         entries.add(entry);
+
     }
 
     public ArrayList<Entry> getEntries() {
@@ -18,7 +23,7 @@ public class Repository {
         ArrayList<Entry> result = new ArrayList<>();
 
         for (Entry entry : entries) {
-            if (!entry.getData().isBefore(startDate) && !entry.getData().isAfter(endDate)) {
+            if (!entry.getDate().isBefore(startDate) && !entry.getDate().isAfter(endDate)) {
                 result.add(entry);
             }
         }
@@ -45,4 +50,20 @@ public class Repository {
         return false;
     }
 
+    public Entry findByOrderNumber(int orderNumber) {
+        for (Entry entry : entries) {
+            if (entry.getOrderNumber() == orderNumber) {
+                return entry;
+            }
+        }
+        return null;
+    }
+
+    public static int getId() {
+        return id;
+    }
+
+    public static void setId(int id) {
+        Repository.id = id;
+    }
 }

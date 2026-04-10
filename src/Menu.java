@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class  Menu {
-
+    Repository repository = new Repository();
     Scanner sc = new Scanner(System.in);
 
 
@@ -66,10 +66,9 @@ public class  Menu {
         double amount = sc.nextDouble();
 
         repository.addEntry(amount, type, numberID);
+        System.out.println("Venda cadastrada com sucesso!");
 
 
-
-        sc.close();
     }
 
     public void consultSales(){
@@ -104,13 +103,8 @@ public class  Menu {
         }
     }
 
-    public Entry findByOrderNumber(int orderNumber) {
-        for (Entry entry : entries) {
-            if (entry.getOrderNumber() == orderNumber) {
-                return entry;
-            }
-        }
-        return null;
+    public void registerReturn(){
+
     }
 
 }
