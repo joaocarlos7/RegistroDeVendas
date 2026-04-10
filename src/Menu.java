@@ -112,6 +112,27 @@ public class  Menu {
 
         TypeEntry type = TypeEntry.RETURN;
 
+        System.out.println("Digite o número do pedido para devolução: ");
+        int orderNumber = sc.nextInt();
+        sc.nextLine();
+
+        Entry original = repository.findByOrderNumber(orderNumber);
+
+        if (original == null) {
+            System.out.println("Pedido não encontrado!");
+            return;
+        }
+
+        if (original.getType() == TypeEntry.RETURN) {
+            System.out.println("Esse pedido já é uma devolução!");
+            return;
+        }
+
+        repository.addEntry(original.getSaleValue(), type, orderNumber);
+        System.out.println("Devolução do pedido " + orderNumber + " registrada com sucesso!");
+        repository.addEntry(original.getSaleValue(), type, orderNumber);
+        System.out.println("Devolução do pedido " + orderNumber + " registrada com sucesso!");
+        System.out.println("Valor devolvido: " + original.getSaleValue());
     }
 
 }

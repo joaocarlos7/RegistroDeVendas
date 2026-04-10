@@ -1,2 +1,8 @@
 [
+  {
+    "type": "SELL",
+    "orderNumber": 2,
+    "saleValue": 200.0,
+    "date": "2026-04-10"
+  }
 ]
